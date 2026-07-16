@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContactHub - Smart Contact Manager</title>
+    <link rel="shortcut icon" href="./Images/contact-icon.png" type="image/x-icon">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./Css Files/all.min.css" />
+    <!-- Bootstrap File -->
+    <link rel="stylesheet" href="./Css Files/bootstrap.min.css" />
+    <!-- Main Style -->
+    <link rel="stylesheet" href="./Css Files/style.css" />
+    <!-- Media Query -->
+    <link rel="stylesheet" href="./Css Files/media.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+      <div class="container-md">
+        <div class="logo d-flex align-items-center gap-2">
+          <div
+            class="logo-icon d-flex justify-content-center align-items-center rounded-3 text-white shadow"
+          >
+            <i class="fa-solid fa-address-book"></i>
+          </div>
+          <div class="logo-title">
+            <h1 class="h4 my-1">Contact<span>Hub</span></h1>
+            <p class="my-1">Smart Contact Manager</p>
+          </div>
+        </div>
+
+        <!-- <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button> -->
+
+        <ul
+          class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center d-flex gap-2 flex-row"
+        >
+          <li class="nav-item">
+            <button
+              onclick="addContact()"
+              class="my-0 border-0 rounded-3 px-3 py-2"
+            >
+              <i class="fa-solid fa-plus"></i>
+              Add Contact
+            </button>
+          </li>
+          <li class="nav-item d-none d-md-block">
+            <a href="#" class="rounded-3"><i class="fa-solid fa-bell"></i></a>
+          </li>
+          <li class="nav-item d-none d-md-block">
+            <a href="#" class="rounded-3"><i class="fa-solid fa-gear"></i></a>
+          </li>
+          <li class="nav-item">
+            <img src="./Images/avatar-4 (1).jpg" class="" alt="" />
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div id="backdrop" class="backdrop" style="display: none"></div>
+
+    <div
+      class="modal align-items-center justify-content-center"
+      tabindex="-1"
+      id="addContactModal"
+      style="display: none"
+    >
+      <div class="modal-dialog overflow-auto w-75 modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Add New Contact</h5>
+            <button
+              id="closeAddContact"
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+              onclick="closeContact()"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form action="">
+              <div class="choose-photo py-3">
+                <div
+                  class="icon-photo d-flex justify-content-center align-items-center rounded-circle mx-auto text-white"
+                >
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="select-photo pt-3">
+                  <label
+                    for="avatarInput"
+                    class="d-flex align-items-center justify-content-center mx-auto p-2 gap-2 rounded-3"
+                  >
+                    <div class="icon-camera">
+                      <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <span>Change Photo</span>
+                  </label>
+                  <input
+                    type="file"
+                    id="avatarInput"
+                    accept="image/*"
+                    class="d-none"
+                  />
+                </div>
+              </div>
+              <div class="name">
+                <label for="userName" class="py-2"
+                  >Full Name <span>*</span>
+                </label>
+                <input
+                  oninput="validInputs(this)"
+                  type="text"
+                  required
+                  placeholder="Enter full name"
+                  class="form-control p-2"
+                  id="userName"
+                  name="uName"
+                />
+                <p class="alert d-none">
+                  Name should contain only letters and spaces (2-50 characters)
+                </p>
+              </div>
+              <div class="phone">
+                <label for="userPhone" class="py-2"
+                  >Phone Number <span>*</span>
+                </label>
+                <input
+                  oninput="validInputs(this)"
+                  type="tel"
+                  required
+                  placeholder="e.g., 01012345678"
+                  class="form-control p-2"
+                  id="userPhone"
+                  name="uPhone"
+                />
+                <p class="alert d-none">
+                  Please enter a valid Egyptian phone number
+                </p>
+              </div>
+              <div class="email">
+                <label for="userEmail" class="py-2">Email Address </label>
+                <input
+                  oninput="validInputs(this)"
+                  type="email"
+                  placeholder="name@example.com"
+                  class="form-control p-2"
+                  id="userEmail"
+                  name="uEmail"
+                />
+                <p class="alert d-none">Please enter a valid email address</p>
+              </div>
+              <div class="address">
+                <label for="userAddress" class="py-2">Address</label>
+                <input
+                  oninput="validInputs(this)"
+                  type="text"
+                  placeholder="Enter address"
+                  class="form-control p-2"
+                  id="userAddress"
+                  name="uAddress"
+                />
+                <p class="alert d-none">Please write the address</p>
+              </div>
+              <div class="group">
+                <label for="userGroup" class="py-2">Group</label>
+                <select
+                  oninput="validInputs(this)"
+                  name="ugroup"
+                  id="userGroup"
+                  class="form-select p-2"
+                >
+                  <option value="" hidden>Select a group</option>
+                  <option value="Family">Family</option>
+                  <option value="Friends">Friends</option>
+                  <option value="Work">Work</option>
+                  <option value="School">School</option>
+                  <option value="Other">Other</option>
+                </select>
+                <p class="alert d-none">
+                  Please select a valid group (Family, Friends, Work, School, or
+                  Other).
+                </p>
+              </div>
+              <div class="notes">
+                <label for="userNotes" class="py-2">Notes</label>
+                <textarea
+                  oninput="validInputs(this)"
+                  name="uNotes"
+                  id="userNotes"
+                  cols="3"
+                  rows="3"
+                  style="resize: none"
+                  class="form-control p-2"
+                  placeholder="Add notes about this contact"
+                ></textarea>
+                <p class="alert d-none">
+                  Notes can contain letters, numbers, and spaces.
+                </p>
+              </div>
+              <div class="check-box d-flex align-items-center gap-2 py-3">
+                <input type="checkbox" name="select-fav&emer" id="favSelect" />
+                <label for="favSelect" class="d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-star" style="color: #ffb900"></i>
+                  <p class="my-1">Favorite</p>
+                </label>
+                <input type="checkbox" name="select-fav&emer" id="emerSelect" />
+                <label for="emerSelect" class="d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-heart-pulse" style="color: #ff2056"></i>
+                  <p class="my-1">Emergency</p>
+                </label>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button
+              type="button"
+              class="btn btn-secondary w-50 flex-grow-1"
+              data-bs-dismiss="modal"
+              onclick="closeContact()"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              id="btnSave"
+              onclick="saveContact()"
+              class="btn btn-primary flex-grow-1"
+              style="display: block"
+            >
+              Save Contact
+            </button>
+            <button
+              type="button"
+              id="btnUpdate"
+              onclick="resultUpdateContact()"
+              class="btn btn-primary flex-grow-1"
+              style="display: none"
+            >
+              Save Contact
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="result-contact">
+        <div class="container">
+          <div class="row g-2">
+            <div class=" col-6 col-md-4 py-3">
+              <div
+                class="Result-contact-item total d-flex align-items-center gap-3 p-3 bg-white rounded-4"
+              >
+                <div
+                  class="icon-item total-icon d-flex align-items-center justify-content-center text-white rounded-4 shadow"
+                >
+                  <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="contact-item-title">
+                  <p class="my-2">Total</p>
+                  <strong id="totalContact">0</strong>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 py-3">
+              <div
+                class="Result-contact-item favorite d-flex align-items-center gap-3 p-3 bg-white rounded-4"
+              >
+                <div
+                  class="icon-item favorite-icon d-flex align-items-center justify-content-center text-white rounded-4 shadow"
+                >
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <div class="contact-item-title">
+                  <p class="my-2">Favorites</p>
+                  <strong id="totalFavContact">0</strong>
+                </div>
+              </div>
+            </div>
+            <div class=" col-6 col-md-4 py-1 py-lg-3">
+              <div
+                class="Result-contact-item emergency d-flex align-items-center gap-3 p-3 bg-white rounded-4"
+              >
+                <div
+                  class="icon-item emergency-icon d-flex align-items-center justify-content-center text-white rounded-4 shadow"
+                >
+                  <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div class="contact-item-title">
+                  <p class="my-2">Emergency</p>
+                  <strong id="totalEmerContact">0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="all-contact py-5">
+        <div class="container">
+          <div class="row gy-4 gx-2">
+            <div class="col-lg-8">
+              <div class="title-contact">
+                <h2>All Contacts</h2>
+                <p id="manageContact"></p>
+              </div>
+              <div class="search-input py-3 position-relative">
+                <input
+                  type="text"
+                  class="form-control p-2 ps-5"
+                  placeholder="Search by name,phone,or email..."
+                  id="searchUser"
+                  oninput="searchUserContact()"
+                />
+                <div
+                  class="icon-search position-absolute top-50 translate-middle-y"
+                >
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+              </div>
+              <div class="row g-3" id="rowData"></div>
+              <div
+                class="No-contact-found d-flex flex-column justify-content-center align-items-center text-center gap-3 d-block"
+                id="noFoundContact"
+              >
+                <div
+                  class="icon-donot-found d-flex justify-content-center align-items-center rounded-4"
+                >
+                  <i class="fa-solid fa-address-book"></i>
+                </div>
+                <div class="no-found-title">
+                  <p class="my-2">No contacts found</p>
+                  <p class="my-2">Click "Add Contact" to get started</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="favorites-box bg-white rounded-4">
+                <div
+                  class="favorite-title d-flex align-items-center gap-3 p-3 rounded-4 rounded-bottom-0"
+                >
+                  <div
+                    class="favorite-icon d-flex justify-content-center align-items-center rounded-4 text-white shadow"
+                  >
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <div class="favorite-information">
+                    <h2 class="my-1">Favorites</h2>
+                    <p>Quick access to starred contacts</p>
+                  </div>
+                </div>
+                <div class="row p-2" id="rowFav"></div>
+                <p class="text-favorite p-5 text-center" id="txtFav">
+                  No favorites yet
+                </p>
+              </div>
+              <div class="emergencys-box bg-white rounded-4 my-2">
+                <div
+                  class="emergency-title d-flex align-items-center gap-3 p-3 rounded-4 rounded-bottom-0"
+                >
+                  <div
+                    class="emergency-icon d-flex justify-content-center align-items-center rounded-4 text-white shadow"
+                  >
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <div class="emergency-information">
+                    <h2 class="my-1">Emergency</h2>
+                    <p>Important contacts for urgent calls</p>
+                  </div>
+                </div>
+                <div class="row p-2" id="rowEmer"></div>
+                <p class="text-emergency p-5 text-center" id="txtEmer">
+                  No emergency contacts
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./JS Files/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./JS Files/main.js"></script>
+  </body>
+</html>
